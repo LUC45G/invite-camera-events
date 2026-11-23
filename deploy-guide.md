@@ -1,5 +1,27 @@
 # Deploy de un evento por clon en un VPS
 
+## Instalación boda-migueydani
+
+La rama local `boda-migueydani`, basada en `option-2`, se publica por SSH sin
+subirla al repositorio público. El código se instala en `/srv/boda-migueydani`
+y el dominio es `boda.migueydani.sheratan.tech`.
+
+Esta rama usa PostgreSQL directo mediante Postgres.js, no el transporte HTTP de
+Neon. El VPS ya tiene PostgreSQL 16: usar la base y el rol exclusivos
+`boda_migueydani`, conectados por `127.0.0.1:5432`. Cloudinary conserva las
+credenciales locales, copiadas por SSH a `.env.local` con permisos 600.
+La instalación comienza vacía; no se importan datos de Neon.
+
+Node 22.23.5 está instalado aparte en
+`/home/adminn/.local/opt/boda-migueydani/node-v22.23.5-linux-x64`.
+Usar su directorio `bin` al principio del PATH para instalar, compilar y ejecutar
+esta app; no cambiar `/usr/bin/node` ni el PATH global de otras aplicaciones.
+El proxy de este VPS es Nginx; los ejemplos de Caddy de abajo son genéricos.
+
+Antes de cada actualización, guardar un `pg_dump -Fc` de esta base y conservar
+el código anterior. Cambiar la rama o el código no revierte migraciones.
+El acceso SSH y todos los secretos permanecen fuera de Git.
+
 Este proyecto funciona como una instalación independiente por evento. Cada evento tiene su propio clon, proceso de Next.js, puerto, contraseña de admin y subdominio. Neon y Cloudinary pueden ser compartidos.
 
 La base compartida es el registro de instalaciones: `EVENT_SLUG` identifica el evento, `DEPLOYMENT_ID` identifica el clon y `EVENT_HOSTNAME` identifica el subdominio. Neon impide duplicar esas identidades mediante índices únicos.

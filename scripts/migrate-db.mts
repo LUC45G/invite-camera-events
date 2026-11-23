@@ -1,4 +1,4 @@
-import { neon } from "@neondatabase/serverless";
+import { createSql } from "../lib/postgres.ts";
 import { config } from "dotenv";
 import { applyMigrations } from "./migration-utils.mts";
 import { parseInstallationConfig } from "../lib/installation-config.ts";
@@ -6,9 +6,10 @@ import { parseInstallationConfig } from "../lib/installation-config.ts";
 config({ path: ".env.local", quiet: true });
 if (!process.env.DATABASE_URL) throw new Error("Falta DATABASE_URL");
 const installation = parseInstallationConfig(process.env);
-const sql = neon(process.env.DATABASE_URL);
+const sql = createSql(process.env.DATABASE_URL);
 
-await applyMigrations((statements) => sql.transaction(statements.map((s) => sql.query(s))));
+try {
+await applyMigrations((statements) => sql.begin((tx) => statements.map((s) => tx.unsafe(s))));
 await sql`
   UPDATE events SET deployment_id = ${installation.DEPLOYMENT_ID}, hostname = ${installation.EVENT_HOSTNAME}
   WHERE slug = ${installation.EVENT_SLUG} AND deployment_id IS NULL AND hostname IS NULL
@@ -20,3 +21,6 @@ const conflicts = await sql`
 `;
 if (conflicts.length) throw new Error("El slug, despliegue o subdominio ya pertenece a otra instalación");
 console.log("Base preparada. Tokens conservados; ningún evento creado ni borrado.");
+} finally {
+  await sql.end();
+}

@@ -1,7 +1,7 @@
-import { neon } from "@neondatabase/serverless";
+import { createSql } from "./postgres.ts";
 import { env } from "@/lib/env";
 
-export const sql = neon(env.DATABASE_URL);
+export const sql = createSql(env.DATABASE_URL);
 
 export type Event = {
   id: string;

@@ -5,6 +5,7 @@ import { isAdmin } from "@/lib/admin-auth";
 import { cloudinary } from "@/lib/cloudinary";
 import { getAdminEvent } from "@/lib/event-context";
 import { deleteEventData } from "@/lib/event-deletion";
+import type postgres from "postgres";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
   if (!event) return NextResponse.json({ error: "Evento no encontrado" }, { status: 404 });
   try {
     const deletedPhotos = await deleteEventData(
-      async (text, values) => await sql.query(text, values),
+      async (text, values) => await sql.unsafe(text, values as postgres.ParameterOrJSON<never>[]),
       async (ids) => await cloudinary.api.delete_resources(ids, { resource_type: "image", type: "upload", invalidate: true }),
       event.id,
     );

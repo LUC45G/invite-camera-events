@@ -3,7 +3,7 @@ import { env } from "@/lib/env";
 import { randomBytes } from "node:crypto";
 
 // Utilidades de DB para el flujo de subida (fase 1).
-// Todas las queries van contra Neon vía el driver serverless.
+// Consultas parametrizadas contra PostgreSQL.
 
 export async function getEventBySlug(slug: string): Promise<Event | null> {
   const rows = await sql`
@@ -99,9 +99,9 @@ export async function testRunHasPhoto(testRunId: string): Promise<boolean> {
 
 export async function reserveTestUploadAuthorization(event: Event, session: UploadSession, publicId: string, signedAt: number, token: string): Promise<{ authorization: UploadAuthorization; uploaded: number; limit: number } | null> {
   if (!session.test_run_id) return null;
-  const [, rows] = await sql.transaction([
-    sql`SELECT pg_advisory_xact_lock(hashtext(${session.test_run_id}))`,
-    sql`WITH run AS (
+  const [, rows] = await sql.begin((tx) => [
+    tx`SELECT pg_advisory_xact_lock(hashtext(${session.test_run_id}))`,
+    tx`WITH run AS (
       SELECT id, event_id FROM upload_test_runs
       WHERE id = ${session.test_run_id} AND event_id = ${event.id}
         AND status = 'active' AND expires_at > now()
@@ -151,9 +151,9 @@ export async function reserveUploadAuthorization(event: Event, session: UploadSe
   const scope = session.table_qr_id ?? session.id;
   const limit = event.access_mode === "public_qr" ? event.max_photos_per_session : null;
   // A separate lock statement gives the following statement a fresh committed snapshot.
-  const [, rows] = await sql.transaction([
-    sql`SELECT pg_advisory_xact_lock(hashtext(${scope}))`,
-    sql`WITH eligible AS (
+  const [, rows] = await sql.begin((tx) => [
+    tx`SELECT pg_advisory_xact_lock(hashtext(${scope}))`,
+    tx`WITH eligible AS (
       SELECT s.id, s.event_id, s.table_qr_id,
         ${limit ?? 0}::int AS configured_limit,
         CASE WHEN s.table_qr_id IS NULL THEN s.photo_count ELSE

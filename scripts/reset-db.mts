@@ -1,7 +1,8 @@
 // Reset de desarrollo: limpia solo el evento configurado y crea
 // un evento nuevo. Sin --yes solo muestra el plan y nunca modifica la base.
 // Uso: node --experimental-strip-types scripts/reset-db.mts [--yes]
-import { neon } from "@neondatabase/serverless";
+import { createSql } from "../lib/postgres.ts";
+import type postgres from "postgres";
 import { applyMigrations } from "./migration-utils.mts";
 import { parseInstallationConfig } from "../lib/installation-config.ts";
 import { deleteEventData } from "../lib/event-deletion.ts";
@@ -11,7 +12,7 @@ import { config } from "dotenv";
 
 config({ path: ".env.local", quiet: true });
 if (!process.env.DATABASE_URL) throw new Error("Falta DATABASE_URL");
-const sql = neon(process.env.DATABASE_URL);
+const sql = createSql(process.env.DATABASE_URL);
 
 // ===== CONFIGURACION DE DESARROLLO (editar antes de correr con --yes) =====
 const EVENT_NAME = "Boda Sofia & Mateo";
@@ -43,12 +44,13 @@ if (!yes) {
 }
 
 console.log("Ejecutando reset...\n");
-await applyMigrations((statements) => sql.transaction(statements.map((s) => sql.query(s))));
+try {
+await applyMigrations((statements) => sql.begin((tx) => statements.map((s) => tx.unsafe(s))));
 const owned = await sql`SELECT id FROM events WHERE slug = ${EVENT_SLUG} AND deployment_id = ${DEPLOYMENT_ID} AND hostname = ${EVENT_HOSTNAME}`;
 if (owned[0]) {
   cloudinary.config({ cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ?? process.env.CLOUDINARY_CLOUD_NAME,
     api_key: process.env.CLOUDINARY_API_KEY, api_secret: process.env.CLOUDINARY_API_SECRET });
-  await deleteEventData((text, values) => sql.query(text, values),
+  await deleteEventData(async (text, values) => sql.unsafe(text, values as postgres.ParameterOrJSON<never>[]),
     (ids) => cloudinary.api.delete_resources(ids, { resource_type: "image", type: "upload", invalidate: true }), String(owned[0].id));
 }
 const [event] = await sql`
@@ -77,3 +79,6 @@ const families = await sql`
 console.log(`RESET OK - ${ACCESS_MODE === "public_qr" ? "QR unico" : `${families.length} familias`}`);
 if (event.public_qr_token) console.log(`QR unico: ${event.public_qr_token}`);
 for (const family of families) console.log(`Familia ${family.table_number}: ${family.qr_token}`);
+} finally {
+  await sql.end();
+}

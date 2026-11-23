@@ -17,13 +17,17 @@ const mocks = {
     };
     const statement = (text, values) => ({text, values, then(resolve, reject) { return query(text, values).then(resolve, reject); }});
     export const sql = (strings, ...values) => statement(strings.reduce((text, part, i) => text + (i ? "$" + i : "") + part, ""), values);
-    sql.query = (text, values = []) => statement(text, values);
-    sql.transaction = (statements) => globalThis.__setupTest.db.transaction(async (tx) => {
+    sql.unsafe = (text, values = []) => statement(text, values);
+    sql.begin = (callback) => globalThis.__setupTest.db.transaction(async (tx) => {
+      const transactionSql = (strings, ...values) => {
+        const text = strings.reduce((text, part, i) => text + (i ? "$" + i : "") + part, "");
+        return { then(resolve, reject) {
+          globalThis.__setupTest.queries.push({text, values});
+          return tx.query(text, values).then(result => result.rows).then(resolve, reject);
+        } };
+      };
       const results = [];
-      for (const item of statements) {
-        globalThis.__setupTest.queries.push({text: item.text, values: item.values});
-        results.push((await tx.query(item.text, item.values)).rows);
-      }
+      for (const statement of callback(transactionSql)) results.push(await statement);
       return results;
     });
   `),

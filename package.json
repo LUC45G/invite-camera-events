@@ -13,18 +13,18 @@
     "load:test": "node --experimental-strip-types scripts/load-test.mts"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.1.0",
+    "@tensorflow/tfjs": "^4.22.0",
     "cloudinary": "^2.11.0",
     "jszip": "^3.10.2",
     "lucide-react": "^1.55.0",
     "next": "16.3.4",
     "nsfwjs": "^4.3.0",
+    "postgres": "^4.1.1",
     "qrcode": "^1.5.4",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "zod": "^4.5.4",
-    "@tensorflow/tfjs": "^4.22.0",
-    "sharp": "^0.35.4"
+    "sharp": "^0.35.4",
+    "zod": "^4.5.4"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.5.8",

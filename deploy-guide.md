@@ -12,11 +12,32 @@ Neon. El VPS ya tiene PostgreSQL 16: usar la base y el rol exclusivos
 credenciales locales, copiadas por SSH a `.env.local` con permisos 600.
 La instalación comienza vacía; no se importan datos de Neon.
 
-Node 22.23.5 está instalado aparte en
+Node 22.23.5 se instaló para compilar en
 `/home/adminn/.local/opt/boda-migueydani/node-v22.23.5-linux-x64`.
-Usar su directorio `bin` al principio del PATH para instalar, compilar y ejecutar
-esta app; no cambiar `/usr/bin/node` ni el PATH global de otras aplicaciones.
+La activación copia ese runtime a `/opt/boda-migueydani/node-v22.23.5-linux-x64`
+para el usuario exclusivo `qr-boda-migueydani`. No cambiar `/usr/bin/node` ni el
+PATH global de otras aplicaciones. El servicio se llama `boda-migueydani` y
+escucha en `127.0.0.1:3101`. El entorno queda con permisos 640 y grupo exclusivo
+del servicio; `adminn` conserva su propiedad y acceso para futuros despliegues.
 El proxy de este VPS es Nginx; los ejemplos de Caddy de abajo son genéricos.
+
+Código transferido como archivo de una revisión local, con secretos y archivos
+de trabajo excluidos. Cambiar la rama local no modifica el servidor: cada
+publicación debe transferir explícitamente la revisión elegida y recompilarla.
+La rama elegida debe incluir el driver PostgreSQL directo de esta instalación.
+El registro remoto de la revisión está en `.deploy/REVISION`.
+
+La preparación del primer despliegue deja archivos revisables en `.deploy/`.
+El titular activa con `sudo bash /srv/boda-migueydani/.deploy/install-service.sh`
+y luego `sudo certbot --nginx -d boda.migueydani.sheratan.tech`.
+El instalador es exclusivo para la primera activación y rechaza recursos ya
+existentes; no reutilizarlo para actualizar la app.
+
+Para futuras actualizaciones, comprobar el árbol local limpio, conservar la
+revisión activa y detener únicamente `boda-migueydani` antes de sustituir código
+o `.next`. Conservar `.env.local` y `.deploy/`. Ejecutar `npm ci`, `npm run
+db:migrate` y `npm run build` con el runtime aislado y reiniciar solo ese servicio.
+Verificar `/admin`, APIs, logs y disponibilidad de las otras aplicaciones.
 
 Antes de cada actualización, guardar un `pg_dump -Fc` de esta base y conservar
 el código anterior. Cambiar la rama o el código no revierte migraciones.

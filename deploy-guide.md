@@ -21,6 +21,11 @@ escucha en `127.0.0.1:3101`. El entorno queda con permisos 640 y grupo exclusivo
 del servicio; `adminn` conserva su propiedad y acceso para futuros despliegues.
 El proxy de este VPS es Nginx; los ejemplos de Caddy de abajo son genéricos.
 
+Para evitar reescrituras externas por la normalización de loopback de Next,
+el servicio debe usar `--hostname localhost --port 3101` junto con
+`Environment=NODE_OPTIONS=--dns-result-order=ipv4first`. Así sigue escuchando
+solo en IPv4 local y las URLs internas coinciden detrás de HTTPS.
+
 Código transferido como archivo de una revisión local, con secretos y archivos
 de trabajo excluidos. Cambiar la rama local no modifica el servidor: cada
 publicación debe transferir explícitamente la revisión elegida y recompilarla.

@@ -20,8 +20,6 @@ export function proxy(request: NextRequest) {
   if (path === "/" || path === "/upload" || path === "/live" || path === "/galeria") {
     const destination = path === "/" ? `/${installation.EVENT_SLUG}` : `/${installation.EVENT_SLUG}${path}`;
     const target = request.nextUrl.clone();
-    // Nginx termina TLS; el servidor Next interno escucha HTTP.
-    target.protocol = "http:";
     target.pathname = destination;
     return NextResponse.rewrite(target);
   }

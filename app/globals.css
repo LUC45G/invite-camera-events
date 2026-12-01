@@ -36,6 +36,23 @@ body {
   color: var(--ink);
 }
 
+@media (max-width: 767px) {
+  .photo-hero::after,
+  .photo-faq::after,
+  .section-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    background: linear-gradient(to bottom, var(--cream), transparent 64px, transparent calc(100% - 64px), var(--cream));
+  }
+
+  .photo-hero::after {
+    background: linear-gradient(to top, var(--cream), transparent 64px);
+  }
+}
+
 /* Selection */
 ::selection {
   background: var(--bronze);

@@ -41,7 +41,7 @@ export function SplitSection({ image, alt, reverse, decor = [], children }: Prop
       </div>
       {/* Foto — hijo directo del grid en desktop */}
       <div
-        className={`relative z-10 overflow-hidden max-md:order-1 max-md:h-[50svh] ${
+        className={`section-photo relative z-10 overflow-hidden max-md:order-1 max-md:h-[50svh] ${
           reverse ? "md:order-2" : "md:order-1"
         }`}
       >

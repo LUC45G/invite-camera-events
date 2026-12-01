@@ -73,7 +73,7 @@ export const weddingEvent: WeddingEvent = {
   contactPhone: "+54 9 291 4312636",
   heroImage: "/photos/hero.webp",
   ceremonyImage: "/photos/ceremonia.webp",
-  faqImage: "/photos/preguntas.webp",
+  faqImage: "/photos/preguntas_02.webp",
   story: {
     heading: "Te invitamos a ser parte",
     paragraphs: [

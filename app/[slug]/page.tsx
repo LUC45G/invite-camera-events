@@ -130,7 +130,7 @@ export default async function Page({ params, searchParams }: Props) {
               <p className="mt-3 text-base leading-relaxed text-ink/70 sm:text-lg">
                 {event.venue}
                 <br />
-                {event.venueAddress}
+                <span className="whitespace-pre-line">{event.venueAddress}</span>
               </p>
               <a
                 href={event.mapsUrl}

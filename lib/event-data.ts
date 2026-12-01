@@ -68,8 +68,8 @@ export const weddingEvent: WeddingEvent = {
   // Fecha random placeholder: ajustar con la fecha real de la boda.
   weddingTimestamp: "2027-02-07T16:00:00-03:00",
   venue: "Predio Quimicos Y Petroquímicos",
-  venueAddress: "General Daniel Cerri",
-  mapsUrl: "https://maps.app.goo.gl/LePwQageupcx3y3H7",
+  venueAddress: "Ángel Gallardo 1050\nGeneral Daniel Cerri.",
+  mapsUrl: "https://maps.app.goo.gl/b31e56i9pFLTmnbp7",
   dressCode: "Elegante",
   contactName: "Daniela y Miguel",
   contactPhone: "+54 9 291 4312636",
@@ -101,7 +101,7 @@ export const weddingEvent: WeddingEvent = {
     return [
       { question: "Código de vestimenta", answer: "Elegante casual." },
       { question: "Horario", answer: `La ceremonia empieza a las 19:00hs. La fiesta es hasta las 5:00hs` },
-      { question: "Estacionamiento", answer: "El salón tiene estacionamiento propio, se ingresa por la entrada derecha y el salón está al doblar en la primera intersección hacia la izquierda." }
+      { question: "Estacionamiento", answer: "El salón tiene estacionamiento propio en el campo ubicado en frente." }
     ];
   },
   decor: {

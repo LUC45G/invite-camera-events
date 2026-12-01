@@ -50,3 +50,8 @@ next-env.d.ts
 # Local tickets and working specification
 /.scratch/
 /single-event.md
+
+# Originales locales; la invitación utiliza las copias WebP.
+/public/photos/*.HEIC
+/public/photos/*.heic
+/public/photos/*.png

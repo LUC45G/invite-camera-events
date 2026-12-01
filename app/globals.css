@@ -27,6 +27,15 @@ body {
   overflow: auto;
 }
 
+.photo-hero span {
+  color: var(--ink);
+}
+
+.photo-faq button,
+.photo-faq .faq-content p {
+  color: var(--ink);
+}
+
 /* Selection */
 ::selection {
   background: var(--bronze);

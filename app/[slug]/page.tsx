@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import { getEvent } from "@/lib/event-data";
 import { findRsvp, isTokenValid } from "@/lib/rsvp-db";
 import { RSVPForm } from "@/components/RSVPForm";
@@ -33,7 +34,9 @@ export default async function Page({ params, searchParams }: Props) {
   return (
     <div className="snap-container">
       {/* 1. Hero */}
-      <section className="flex min-h-dvh snap-start flex-col items-center justify-center px-6 text-center">
+      <section className="photo-hero relative isolate flex min-h-dvh snap-start flex-col items-center justify-center overflow-hidden px-6 py-12 text-center">
+        <Image src={event.heroImage} alt="" fill sizes="100vw" preload className="-z-20 object-cover object-[center_45%]" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-cream/70" />
         {cameraBlocked && (
           <p
             role="alert"
@@ -43,7 +46,7 @@ export default async function Page({ params, searchParams }: Props) {
           </p>
         )}
         <Stagger delay={0}>
-          <p className="font-sans text-sm tracking-[0.3em] text-bronze uppercase">
+          <p className="font-sans text-sm tracking-[0.3em] text-ink uppercase">
             Nos casamos
           </p>
         </Stagger>
@@ -53,7 +56,7 @@ export default async function Page({ params, searchParams }: Props) {
           </h1>
         </Stagger>
         <Stagger delay={300}>
-          <p className="mt-4 font-sans text-lg text-ink/70 sm:text-xl">
+          <p className="mt-4 font-sans text-lg text-ink sm:text-xl">
             {configuredEvent?.starts_at
               ? new Date(configuredEvent.starts_at).toLocaleDateString("es-AR", { timeZone: "America/Argentina/Buenos_Aires", weekday: "long", day: "numeric", month: "long", year: "numeric" })
               : event.date}
@@ -67,7 +70,7 @@ export default async function Page({ params, searchParams }: Props) {
         <Stagger delay={600}>
           <a
             href="#rsvp"
-            className="mt-10 inline-block rounded-sm bg-bronze px-8 py-3 text-base text-ivory transition-colors hover:bg-bronze/90 sm:text-lg"
+            className="mt-10 inline-block rounded-sm bg-ink px-8 py-3 text-base text-ivory transition-colors hover:bg-ink/85 sm:text-lg"
           >
             Confirmar asistencia
           </a>
@@ -115,7 +118,7 @@ export default async function Page({ params, searchParams }: Props) {
       </section>
 
       {/* 4. Ceremonia y festejo — texto izquierda, foto derecha (65%) */}
-      <SplitSection image={event.heroImage} alt="Ceremonia" reverse decor={event.decor.ceremony}>
+      <SplitSection image={event.ceremonyImage} alt="Daniela y Miguel juntos en la playa" reverse decor={event.decor.ceremony}>
         <Reveal>
           <Stagger delay={0}>
             <h2 className="font-serif text-4xl text-ink sm:text-5xl" style={{ textWrap: "balance" }}>
@@ -143,9 +146,10 @@ export default async function Page({ params, searchParams }: Props) {
       </SplitSection>
 
       {/* 5. FAQ */}
-      <section className="relative flex min-h-dvh snap-start flex-col items-center justify-center overflow-hidden px-6">
-        <SectionDecor items={event.decor.faq} />
-        <div className="relative z-20 w-[300px] sm:w-[400px]">
+      <section className="photo-faq relative isolate flex min-h-dvh snap-start flex-col items-center justify-center overflow-hidden px-6 py-16">
+        <Image src={event.faqImage} alt="" fill sizes="100vw" className="-z-20 object-cover object-[65%_center]" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-cream/80" />
+        <div className="relative z-20 w-full max-w-[400px]">
           <Reveal>
             <h2 className="font-serif text-4xl text-ink sm:text-5xl" style={{ textWrap: "balance" }}>Preguntas</h2>
           </Reveal>

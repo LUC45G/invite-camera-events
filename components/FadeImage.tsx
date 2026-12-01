@@ -42,7 +42,7 @@ export function FadeImage({ src, alt, sizes }: Props) {
   const visible = inView && loaded;
 
   return (
-    <div ref={ref} className="h-full w-full">
+    <div ref={ref} className="relative h-full w-full">
       <Image
         src={src}
         alt={alt}

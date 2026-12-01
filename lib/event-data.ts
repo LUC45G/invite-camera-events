@@ -47,6 +47,8 @@ export type WeddingEvent = {
   contactName: string;
   contactPhone: string;
   heroImage: string;
+  ceremonyImage: string;
+  faqImage: string;
   story: { heading: string; paragraphs: string[]; image: string };
   schedule: ScheduleItem[];
   faq: { question: string; answer: string }[];
@@ -71,7 +73,9 @@ export const weddingEvent: WeddingEvent = {
   dressCode: "Elegante",
   contactName: "Daniela y Miguel",
   contactPhone: "+54 9 291 4312636",
-  heroImage: "https://images.unsplash.com/photo-1519741497674-611481863552",
+  heroImage: "/photos/hero.webp",
+  ceremonyImage: "/photos/ceremonia.webp",
+  faqImage: "/photos/preguntas.webp",
   story: {
     heading: "Te invitamos a ser parte",
     paragraphs: [
@@ -79,7 +83,7 @@ export const weddingEvent: WeddingEvent = {
       "¡NOS CASAMOS!",
       "Y nos encantaría compartir este día con las personas más especiales para nosotros."
     ],
-    image: "https://images.unsplash.com/photo-1583939003579-730e3918a45a",
+    image: "/photos/invitamos.webp",
   },
   schedule: [
     { time: "19:30", title: "Ceremonia", description: "Sin derecho a devolución.", icon: "/icons/ceremonia.webp" },
@@ -123,17 +127,7 @@ export const weddingEvent: WeddingEvent = {
         mobile: { corner: "top-right", width: "default" },
       },
     ],
-    // Preguntas — la segunda rama cherry usa exactamente el mismo tamaño responsive.
-    faq: [
-      {
-        src: "/decor/cherry-bottom-left.png",
-        corner: "bottom-left",
-        width: 1920,
-        height: 1080,
-        fit: "side",
-        mobile: { corner: "bottom-left", width: "default" },
-      },
-    ],
+    faq: [],
     // Ceremonia y festejo
     ceremony: [
       {

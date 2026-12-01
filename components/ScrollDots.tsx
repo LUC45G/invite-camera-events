@@ -68,7 +68,7 @@ export function ScrollDots() {
           >
             {/* label */}
             <span
-              className={`pointer-events-none absolute right-full mr-3 whitespace-nowrap font-sans text-xs tracking-[0.2em] uppercase transition-[translate,opacity,color] duration-300 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:translate-x-0 motion-reduce:transition-opacity motion-reduce:duration-150 ${
+              className={`pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap font-sans text-xs tracking-[0.2em] uppercase transition-[translate,opacity,color] duration-300 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 motion-reduce:translate-x-0 motion-reduce:transition-opacity motion-reduce:duration-150 md:block ${
                 active === i
                   ? "translate-x-0 text-bronze opacity-100"
                   : "translate-x-2 text-ink/55 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"

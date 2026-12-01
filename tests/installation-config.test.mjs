@@ -29,6 +29,8 @@ test("proxy rejects foreign hosts on pages and APIs and preserves QR query param
   assert.equal(new URL(rewritten.headers.get("x-middleware-rewrite")).search, "?token=family");
   const { default: testing } = await import("next/experimental/testing/server.js");
   assert.equal(testing.unstable_doesMiddlewareMatch({ config, nextConfig: {}, url: "/api/admin/setup" }), true);
+  assert.equal(testing.unstable_doesMiddlewareMatch({ config, nextConfig: {}, url: "/api/photos" }), true);
+  assert.equal(testing.unstable_doesMiddlewareMatch({ config, nextConfig: {}, url: "/photos/hero.webp" }), false);
   const previousMode = process.env.NODE_ENV;
   try {
     for (const host of ["localhost", "127.0.0.1", "[::1]"]) {

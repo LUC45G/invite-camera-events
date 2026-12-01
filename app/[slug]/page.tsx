@@ -90,7 +90,7 @@ export default async function Page({ params, searchParams }: Props) {
               {event.story.paragraphs.map((p) => (
                 <p
                   key={p.slice(0, 24)}
-                  className="mt-3 text-base leading-relaxed text-ink/70 sm:text-lg"
+                  className={`mt-3 leading-relaxed text-ink/70 ${p === "¡NOS CASAMOS!" ? "text-2xl sm:text-3xl" : "text-base sm:text-lg"}`}
                 >
                   {p}
                 </p>

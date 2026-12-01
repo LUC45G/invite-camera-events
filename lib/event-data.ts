@@ -40,7 +40,6 @@ export type WeddingEvent = {
   date: string; // "Sábado 12 de septiembre de 2026"
   time: string; // "18:00"
   weddingTimestamp: string; // ISO 8601 — para el countdown
-  venue: string;
   venueAddress: string;
   mapsUrl: string;
   dressCode: string;
@@ -67,7 +66,6 @@ export const weddingEvent: WeddingEvent = {
   time: "19:00",
   // Fecha random placeholder: ajustar con la fecha real de la boda.
   weddingTimestamp: "2027-02-07T16:00:00-03:00",
-  venue: "Predio Quimicos Y Petroquímicos",
   venueAddress: "Ángel Gallardo 1050\nGeneral Daniel Cerri.",
   mapsUrl: "https://maps.app.goo.gl/b31e56i9pFLTmnbp7",
   dressCode: "Elegante",

@@ -27,6 +27,11 @@ test("proxy rejects foreign hosts on pages and APIs and preserves QR query param
   const rewritten = proxy(new NextRequest("http://b.example.com/?token=family", { headers: { host: "B.example.com" } }));
   assert.equal(new URL(rewritten.headers.get("x-middleware-rewrite")).pathname, "/event-b");
   assert.equal(new URL(rewritten.headers.get("x-middleware-rewrite")).search, "?token=family");
+  const behindTls = proxy(new NextRequest("https://localhost:3101/?token=family", { headers: { host: "b.example.com", "x-forwarded-proto": "https" } }));
+  const internal = new URL(behindTls.headers.get("x-middleware-rewrite"));
+  assert.equal(internal.protocol, "http:");
+  assert.equal(internal.pathname, "/event-b");
+  assert.equal(internal.search, "?token=family");
   const { default: testing } = await import("next/experimental/testing/server.js");
   assert.equal(testing.unstable_doesMiddlewareMatch({ config, nextConfig: {}, url: "/api/admin/setup" }), true);
   assert.equal(testing.unstable_doesMiddlewareMatch({ config, nextConfig: {}, url: "/api/photos" }), true);

@@ -40,8 +40,7 @@ export function SectionDecor({ items, className = "" }: { items: Decoration[]; c
       {visibleItems.map((item, i) => {
         const key = `${item.src}-${item.corner}-${i}`;
 
-        // "side": alto completo pegado al costado. El canvas es transparente,
-        // así que el sobrante que se pasa del otro lado lo recorta el overflow.
+        // El ancho disponible limita el arte para que no invada el texto al angostar la ventana.
         if (item.fit === "side") {
           const mobileHidden = item.mobile === "hidden";
           const mobileCorner = typeof item.mobile === "object" ? item.mobile.corner : null;
@@ -56,10 +55,10 @@ export function SectionDecor({ items, className = "" }: { items: Decoration[]; c
               aria-hidden="true"
               className={
                 mobileHidden
-                ? `pointer-events-none absolute inset-y-0 hidden select-none md:block ${SIDE_CLASS[item.corner]} ${className}`
+                ? `pointer-events-none absolute inset-y-0 hidden select-none md:block md:max-w-[65%] ${SIDE_CLASS[item.corner]} ${className}`
                   : mobileCorner
-                    ? `pointer-events-none absolute aspect-[16/9] select-none ${MOBILE_SIDE_CLASS[mobileCorner]} ${mobileWidth} md:inset-y-0 md:w-auto md:aspect-[16/9] ${DESKTOP_SIDE_RESPONSIVE_CLASS[item.corner]} ${className}`
-                    : `pointer-events-none absolute inset-y-0 aspect-[16/9] select-none ${SIDE_CLASS[item.corner]} ${className}`
+                    ? `pointer-events-none absolute aspect-[16/9] select-none ${MOBILE_SIDE_CLASS[mobileCorner]} ${mobileWidth} md:inset-y-0 md:w-auto md:max-w-[65%] md:aspect-[16/9] ${DESKTOP_SIDE_RESPONSIVE_CLASS[item.corner]} ${className}`
+                    : `pointer-events-none absolute inset-y-0 aspect-[16/9] select-none md:max-w-[65%] ${SIDE_CLASS[item.corner]} ${className}`
               }
             >
               <Image
@@ -68,7 +67,7 @@ export function SectionDecor({ items, className = "" }: { items: Decoration[]; c
                 sizes="(max-width: 768px) 100vw, 60vw"
                 fill
                 unoptimized
-                className="object-contain"
+                className={`object-contain ${item.corner.startsWith("top") ? "object-top" : "object-bottom"}`}
               />
             </span>
           );

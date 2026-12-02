@@ -67,7 +67,7 @@ export function AdminInitialSetup({ suggestedStart, slug }: { suggestedStart: st
       <p className="mt-2 text-ink/70">Paso {mode === "public_qr" && step === 3 ? 2 : step} de {mode === "public_qr" ? 2 : 3} · {step === 1 ? "Datos del evento" : step === 2 ? "Familias y QR" : "Revisar y crear"}</p>
       <form onSubmit={submit} className="mt-8 flex flex-col gap-5">
         {step === 1 && <>
-          <label className="flex flex-col gap-2">Nombre del evento<input required maxLength={255} value={name} onChange={(e) => setName(e.target.value)} className={inputClass} placeholder="Boda Daniela y Miguel" /></label>
+          <label className="flex flex-col gap-2">Nombre del evento<input required maxLength={255} value={name} onChange={(e) => setName(e.target.value)} className={inputClass} placeholder="Cumpleaños de Rodolfo" /></label>
           <p className="text-sm text-ink/70">Este nombre figura en el admin. No cambia el contenido de la invitación. Enlace del evento: /{slug}.</p>
           <div className="grid gap-5 sm:grid-cols-2">
             <label className="flex flex-col gap-2">Fecha y hora de inicio (Argentina)<input type="datetime-local" required value={starts} onChange={(e) => setStarts(e.target.value)} className={inputClass} /></label>

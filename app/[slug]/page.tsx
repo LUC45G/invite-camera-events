@@ -47,7 +47,7 @@ export default async function Page({ params, searchParams }: Props) {
         )}
         <Stagger delay={0}>
           <p className="font-sans text-sm tracking-[0.3em] text-ink uppercase">
-            Nos casamos
+            Festejamos un nuevo año
           </p>
         </Stagger>
         <Stagger delay={150}>
@@ -78,7 +78,7 @@ export default async function Page({ params, searchParams }: Props) {
       </section>
 
       {/* 2. Nuestra historia — foto izquierda (65%), texto derecha (35%) */}
-      <SplitSection image={event.story.image} alt="Nosotros" decor={event.decor.history}>
+      <SplitSection image={event.story.image} alt="Decoración de un festejo de cumpleaños" decor={event.decor.history}>
         <Reveal>
           <Stagger delay={0}>
             <h2 className="font-serif text-4xl text-ink sm:text-5xl" style={{ textWrap: "balance" }}>
@@ -90,7 +90,7 @@ export default async function Page({ params, searchParams }: Props) {
               {event.story.paragraphs.map((p) => (
                 <p
                   key={p.slice(0, 24)}
-                  className={`mt-3 leading-relaxed text-ink/70 ${p === "¡NOS CASAMOS!" ? "text-2xl sm:text-3xl" : "text-base sm:text-lg"}`}
+                  className={`mt-3 leading-relaxed text-ink/70 ${p === "¡A CELEBRAR!" ? "text-2xl sm:text-3xl" : "text-base sm:text-lg"}`}
                 >
                   {p}
                 </p>
@@ -118,11 +118,11 @@ export default async function Page({ params, searchParams }: Props) {
       </section>
 
       {/* 4. Ceremonia y festejo — texto izquierda, foto derecha (65%) */}
-      <SplitSection image={event.ceremonyImage} alt="Daniela y Miguel juntos en la playa" reverse decor={event.decor.ceremony}>
+      <SplitSection image={event.ceremonyImage} alt="Una torta de cumpleaños lista para celebrar" reverse decor={event.decor.ceremony}>
         <Reveal>
           <Stagger delay={0}>
             <h2 className="font-serif text-4xl text-ink sm:text-5xl" style={{ textWrap: "balance" }}>
-              Ceremonia y festejo
+              El festejo
             </h2>
           </Stagger>
           <Stagger delay={200}>
@@ -130,14 +130,14 @@ export default async function Page({ params, searchParams }: Props) {
               <p className="mt-3 text-base leading-relaxed text-ink/70 sm:text-lg">
                 <span className="whitespace-pre-line">{event.venueAddress}</span>
               </p>
-              <a
+              {event.mapsUrl && <a
                 href={event.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-block border-b border-ink/20 pb-0.5 text-base text-bronze transition-colors hover:border-bronze sm:text-lg"
               >
                 Cómo llegar
-              </a>
+              </a>}
             </div>
           </Stagger>
         </Reveal>

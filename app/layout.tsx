@@ -15,8 +15,8 @@ const sans = Jost({
 });
 
 export const metadata: Metadata = {
-  title: "Nuestra boda",
-  description: "Invitación de boda",
+  title: "Cumpleaños de Rodolfo",
+  description: "Una invitación para celebrar el cumpleaños de Rodolfo.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

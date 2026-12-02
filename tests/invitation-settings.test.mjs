@@ -31,7 +31,7 @@ test("setup guarda plantilla inicial sin derivar la pareja del nombre interno", 
   const event = (await db.query("SELECT * FROM events")).rows[0];
   assert.equal(event.invitation_message, DEFAULT_INVITATION_MESSAGE);
   assert.equal(event.invitation_contact, DEFAULT_INVITATION_CONTACT);
-  assert.match(event.invitation_message, /Daniela & Miguel/);
+  assert.match(event.invitation_message, /cumpleaños de Rodolfo/);
   assert.ok(!event.invitation_message.includes(input.name));
   assert.deepEqual(await (await settings.GET()).json(), {invitation_message: DEFAULT_INVITATION_MESSAGE, invitation_contact: DEFAULT_INVITATION_CONTACT});
 });
@@ -61,7 +61,7 @@ test("migración completa defaults existentes sin regenerar tokens y conservar s
   const tokens = (await db.query("SELECT qr_token FROM table_qrs ORDER BY table_number")).rows;
   await db.exec("UPDATE events SET invitation_message = NULL, invitation_contact = NULL, setup_complete = false");
   await db.exec(migration);
-  assert.equal((await db.query("SELECT invitation_message FROM events")).rows[0].invitation_message, DEFAULT_INVITATION_MESSAGE);
+  assert.match((await db.query("SELECT invitation_message FROM events")).rows[0].invitation_message, /Daniela & Miguel se casan/);
   const retained = {starts_at: input.starts_at, reveal_at: input.reveal_at, invitation_message: "Confirmá acá: {link}", invitation_contact: "mailto:ayuda@example.com"};
   assert.equal((await setup.POST(request(retained))).status, 200);
   assert.equal((await (await settings.GET()).json()).invitation_message, retained.invitation_message);

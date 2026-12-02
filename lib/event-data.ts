@@ -61,34 +61,34 @@ export type WeddingEvent = {
 
 export const weddingEvent: WeddingEvent = {
   slug: env.EVENT_SLUG,
-  coupleNames: "Daniela & Miguel",
-  date: "Domingo 07 de febrero de 2027",
+  coupleNames: "Rodolfo",
+  date: "Fecha a confirmar",
   time: "19:00",
   // Fecha random placeholder: ajustar con la fecha real de la boda.
   weddingTimestamp: "2027-02-07T16:00:00-03:00",
-  venueAddress: "Ángel Gallardo 1050\nGeneral Daniel Cerri.",
-  mapsUrl: "https://maps.app.goo.gl/b31e56i9pFLTmnbp7",
-  dressCode: "Elegante",
-  contactName: "Daniela y Miguel",
-  contactPhone: "+54 9 291 4312636",
+  venueAddress: "Lugar a confirmar",
+  mapsUrl: "",
+  dressCode: "Informal",
+  contactName: "la organización",
+  contactPhone: "número de contacto del evento",
   heroImage: "/photos/hero.webp",
   ceremonyImage: "/photos/ceremonia.webp",
   faqImage: "/photos/preguntas_02.webp",
   story: {
     heading: "Te invitamos a ser parte",
     paragraphs: [
-      "Por todos los momentos felices que hemos vivido, y por todo lo que está por llegar,",
-      "¡NOS CASAMOS!",
-      "Y nos encantaría compartir este día con las personas más especiales para nosotros."
+      "Un nuevo año merece un festejo con las personas que queremos.",
+      "¡A CELEBRAR!",
+      "Te invitamos a compartir el cumpleaños de Rodolfo, con música, comida y buenos momentos."
     ],
     image: "/photos/invitamos.webp",
   },
   schedule: [
-    { time: "19:30", title: "Ceremonia", description: "Sin derecho a devolución.", icon: "/icons/ceremonia.webp" },
+    { time: "19:30", title: "Bienvenida", description: "Nos encontramos para empezar el festejo.", icon: "/icons/recepcion.png" },
     { time: "20:00", title: "Baile de Entrada", description: "Aplaudan aunque bailemos mal.", icon: "/icons/baile-de-entrada.webp" },
     { time: "20:30", title: "Recepción", description: "A la caza de canapés.", icon: "/icons/recepcion.png" },
     { time: "20:30", title: "Fotos Familiares", description: "Sonrían, después las borramos.", icon: "/icons/fotos.png" },
-    { time: "21:30", title: "Vals", description: "Mood romántico activado.", icon: "/icons/vals.webp" },
+    { time: "21:30", title: "Brindis", description: "Un brindis por un nuevo año.", icon: "/icons/mesa-dulce.png" },
     { time: "22:00", title: "Cena", description: "Pintó la gula.", icon: "/icons/cena.png" },
     { time: "23:00", title: "Baile", description: "Entran los prohibidos.", icon: "/icons/baile.png" },
     { time: "00:30", title: "Mesa Dulce y Barra Libre", description: "Azúcar, alcohol y descontrol.", icon: "/icons/mesa-dulce.png" },
@@ -97,9 +97,9 @@ export const weddingEvent: WeddingEvent = {
   ],
   get faq() {
     return [
-      { question: "Código de vestimenta", answer: "Elegante casual." },
-      { question: "Horario", answer: `La ceremonia empieza a las 19:00hs. La fiesta es hasta las 5:00hs` },
-      { question: "Estacionamiento", answer: "El salón tiene estacionamiento propio en el campo ubicado en frente." }
+      { question: "Código de vestimenta", answer: "Venite con ropa cómoda para disfrutar del festejo." },
+      { question: "Horario", answer: "El horario definitivo se confirmará junto con los detalles del evento." },
+      { question: "Estacionamiento", answer: "Consultá con la organización por las opciones de estacionamiento del lugar." }
     ];
   },
   decor: {

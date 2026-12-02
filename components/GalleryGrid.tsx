@@ -51,7 +51,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
           >
             <Image
               src={p.thumbnail_url}
-              alt="Foto de la boda"
+              alt="Foto del festejo"
               width={480}
               height={360}
               className="aspect-[4/3] w-full object-cover"
@@ -72,7 +72,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
           >
             <Image
               src={active.cloudinary_url}
-              alt="Foto de la boda en grande"
+              alt="Foto del festejo en grande"
               width={1920}
               height={1440}
               className="max-h-[75dvh] w-full rounded-sm object-contain"

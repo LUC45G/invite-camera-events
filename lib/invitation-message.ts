@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-export const DEFAULT_INVITATION_MESSAGE = `Hola {nombre}! 💒
+export const DEFAULT_INVITATION_MESSAGE = `Hola {nombre}!
 
-Daniela & Miguel se casan y queremos que seas parte.
+Te invitamos a celebrar el cumpleaños de Rodolfo.
 Confirmá tu asistencia acá: {link}
 
 ¡Te esperamos!`;

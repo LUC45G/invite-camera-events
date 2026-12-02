@@ -128,7 +128,7 @@ export function LiveSlideshow({ slug, interval, projectionEnabled }: Props) {
         <div className="flex h-full flex-col items-center justify-center px-6">
           <div className="flex max-w-xl flex-col items-center gap-4 rounded-sm border border-white/40 bg-white/5 px-8 py-7 text-center">
             <p className="font-sans text-2xl tracking-[0.3em] uppercase opacity-80">
-              Nuestra boda
+              Nuestro festejo
             </p>
             <p className="font-sans text-lg opacity-70">
               Esperando las primeras fotos…

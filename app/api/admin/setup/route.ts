@@ -70,13 +70,13 @@ export async function PUT(request: Request) {
     ), created_families AS (
       INSERT INTO table_qrs (event_id, table_number, qr_token, max_photos)
       SELECT e.id, f.number, f.token, f.max_photos FROM created_event e
-      CROSS JOIN jsonb_to_recordset(${JSON.stringify(families)}::jsonb)
+      CROSS JOIN jsonb_to_recordset(${sql.json(families)}::jsonb)
         AS f(number int, name text, max_photos int, token text)
       RETURNING id, event_id, table_number, qr_token
     ), created_guests AS (
       INSERT INTO guests (event_id, table_qr_id, token, name)
       SELECT t.event_id, t.id, t.qr_token, f.name FROM created_families t
-      JOIN jsonb_to_recordset(${JSON.stringify(families)}::jsonb)
+      JOIN jsonb_to_recordset(${sql.json(families)}::jsonb)
         AS f(number int, name text, max_photos int, token text) ON f.number = t.table_number
       RETURNING id
     ) SELECT id, slug, (SELECT count(*)::int FROM created_guests) AS families FROM created_event

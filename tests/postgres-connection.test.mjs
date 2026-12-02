@@ -19,6 +19,9 @@ test("PostgreSQL driver preserves dates, parameters and transaction rollback", {
       }), /rollback check/);
       const [count] = await tx`SELECT count(*)::int AS n FROM driver_check`;
       assert.equal(count.n, 1);
+      const families = [{ number: 1, name: "Familia de prueba", max_photos: 24, token: "test-token" }];
+      const jsonRows = await tx`SELECT * FROM jsonb_to_recordset(${sql.json(families)}::jsonb) AS f(number int, name text, max_photos int, token text)`;
+      assert.deepEqual([...jsonRows], families);
     });
     const [, rows] = await sql.begin((tx) => [
       tx`SELECT pg_advisory_xact_lock(984312)`,

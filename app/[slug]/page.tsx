@@ -154,7 +154,7 @@ export default async function Page({ params, searchParams }: Props) {
           <div className="mt-6 flex flex-col gap-0 text-left">
             {event.faq.map((faq, i) => (
               <Stagger key={faq.question} delay={150 + i * 150}>
-                <FaqItem question={faq.question} answer={faq.answer} />
+                <FaqItem question={faq.question} answer={faq.answer} bullets={faq.bullets} />
               </Stagger>
             ))}
           </div>
@@ -163,15 +163,18 @@ export default async function Page({ params, searchParams }: Props) {
 
       {/* 6. RSVP */}
       <section id="rsvp" className="flex min-h-dvh snap-start flex-col items-center justify-center px-6">
-        <Reveal>
-          <div className="w-[300px] sm:w-[400px]">
+        <Reveal className="w-full max-w-[400px]">
+          <div className="w-full">
             <Stagger delay={0}>
               <h2 className="text-center font-serif text-4xl text-ink sm:text-5xl" style={{ textWrap: "balance" }}>
                 {existing ? "Ya confirmaste tu asistencia" : "Confirmá tu asistencia"}
               </h2>
+              <p className="mt-3 text-center text-base leading-relaxed text-ink/70 sm:text-lg">
+                Antes del 15 de enero de 2027
+              </p>
             </Stagger>
             <Stagger delay={200}>
-              <div className={existing ? "flex flex-col gap-2" : "flex flex-col gap-4"}>
+              <div className={`mt-3 ${existing ? "flex flex-col gap-2" : "flex flex-col gap-4"}`}>
                 {!hasToken ? (
               <p className="text-center text-base leading-relaxed text-ink/70 sm:text-lg">
                 Confirmá tu asistencia desde el link que te enviamos.

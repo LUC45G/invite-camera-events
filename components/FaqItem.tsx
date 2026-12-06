@@ -5,9 +5,10 @@ import { useState, useCallback, useEffect, useRef } from "react";
 type Props = {
   question: string;
   answer: string;
+  bullets?: string[];
 };
 
-export function FaqItem({ question, answer }: Props) {
+export function FaqItem({ question, answer, bullets }: Props) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -44,9 +45,14 @@ export function FaqItem({ question, answer }: Props) {
       </button>
       <div className={`faq-content ${open ? "open" : ""}`}>
         <div className="overflow-hidden">
-          <p className="pb-4 text-base leading-relaxed text-ink/70 sm:text-lg">
+          <p className="whitespace-pre-line pb-4 text-base leading-relaxed text-ink/70 sm:text-lg">
             {answer}
           </p>
+          {bullets && (
+            <ul className="mb-4 list-disc space-y-1 pl-5 text-base leading-relaxed text-ink sm:text-lg">
+              {bullets.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          )}
         </div>
       </div>
     </div>

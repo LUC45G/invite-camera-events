@@ -50,7 +50,7 @@ export type WeddingEvent = {
   faqImage: string;
   story: { heading: string; paragraphs: string[]; image: string };
   schedule: ScheduleItem[];
-  faq: { question: string; answer: string }[];
+  faq: { question: string; answer: string; bullets?: string[] }[];
   decor: {
     history: Decoration[];
     schedule: Decoration[];
@@ -92,14 +92,15 @@ export const weddingEvent: WeddingEvent = {
     { time: "22:00", title: "Cena", description: "Pintó la gula.", icon: "/icons/cena.png" },
     { time: "23:00", title: "Baile", description: "Entran los prohibidos.", icon: "/icons/baile.png" },
     { time: "00:30", title: "Mesa Dulce y Barra Libre", description: "Azúcar, alcohol y descontrol.", icon: "/icons/mesa-dulce.png" },
-    { time: "03:00", title: "Cotillón y Toro Mecánico", description: "A domar o morir.", icon: "/icons/cotillon.png" },
+    { time: "03:00", title: "Cotillon y juegos", description: "A ganar o morir", icon: "/icons/cotillon.png" },
     { time: "04:00", title: "Medianoche", description: "El bajón salvador.", icon: "/icons/medianoche.webp" },
   ],
   get faq() {
     return [
-      { question: "Código de vestimenta", answer: "Elegante casual." },
+      { question: "Código de vestimenta", answer: "Elegante casual. Sugerencia, evitar los siguientes colores:", bullets: ["Beige", "Rosa", "Blanco"] },
       { question: "Horario", answer: `La ceremonia empieza a las 19:00hs. La fiesta es hasta las 5:00hs` },
-      { question: "Estacionamiento", answer: "El salón tiene estacionamiento propio en el campo ubicado en frente." }
+      { question: "Estacionamiento", answer: "El salón tiene estacionamiento propio en el campo ubicado en frente." },
+      { question: "Regalos", answer: "Queremos que compartas esta noche especial junto a nosotros. Si no sabes qué regalarnos, preferimos que sea plata.\n\nalias: mmiguee" }
     ];
   },
   decor: {

@@ -8,6 +8,7 @@ import { PublicQrPanel } from "@/components/PublicQrPanel";
 import { CollapsibleSection } from "@/components/CollapsibleSection";
 import { AdminTestUploadPanel } from "@/components/AdminTestUploadPanel";
 import { AdminPhotoUpload } from "@/components/AdminPhotoUpload";
+import { AdminQuickLinks } from "@/components/AdminQuickLinks";
 import type { UploadWindowState } from "@/lib/upload-window";
 import {
   AdminDangerPanel,
@@ -209,6 +210,7 @@ export function AdminModeration({ slug, eventName, accessMode, publicToken, sess
           )}
 
       <div className="mx-auto max-w-5xl">
+        <AdminQuickLinks accessMode={accessMode} publicToken={publicToken} />
         {/* 1. Proyección */}
         <CollapsibleSection title="Proyección" defaultOpen={true}>
           <div className="flex flex-wrap items-center gap-2">

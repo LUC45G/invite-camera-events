@@ -34,6 +34,7 @@ const mocks = {
   `),
   "@/lib/admin-auth": moduleUrl("export const isAdmin = async () => globalThis.__setupTest.admin;"),
   "@/lib/cloudinary": moduleUrl(`
+    import { Writable } from 'node:stream';
     export const verifyUploadedImage = async () => {
       if (globalThis.__setupTest.resourceError) throw globalThis.__setupTest.resourceError;
       return {width: 1920, height: 1440, sizeKb: 123, mime: 'image/jpeg', version: 1};
@@ -41,7 +42,16 @@ const mocks = {
     export const classifyUploadedImage = async () => globalThis.__setupTest.serverScore;
     export const signUpload = () => ({timestamp: 123, signature: "test", apiKey: "test"});
     export const thumbnailUrl = (id) => "https://test.invalid/w_480/" + id;
-    export const cloudinary = { api: { delete_resources: async (ids) => {
+    export const cloudinary = { uploader: { upload_stream(options, callback) {
+      const state = globalThis.__setupTest;
+      state.uploadCalls ??= [];
+      state.uploadCalls.push(options);
+      return new Writable({ write(chunk, encoding, done) { done(); }, final(done) {
+        if (state.uploadError) callback(state.uploadError);
+        else callback(null, {public_id: options.folder + '/' + options.public_id});
+        done();
+      } });
+    } }, api: { delete_resources: async (ids) => {
     const state = globalThis.__setupTest; state.cloudCalls.push(ids);
     if (state.cloudResult instanceof Error) throw state.cloudResult;
     return state.cloudResult ?? {deleted: Object.fromEntries(ids.map(id => [id, "deleted"]))};

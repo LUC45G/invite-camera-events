@@ -7,6 +7,7 @@ import { QrSection } from "@/components/QrSection";
 import { PublicQrPanel } from "@/components/PublicQrPanel";
 import { CollapsibleSection } from "@/components/CollapsibleSection";
 import { AdminTestUploadPanel } from "@/components/AdminTestUploadPanel";
+import { AdminPhotoUpload } from "@/components/AdminPhotoUpload";
 import type { UploadWindowState } from "@/lib/upload-window";
 import {
   AdminDangerPanel,
@@ -265,6 +266,7 @@ export function AdminModeration({ slug, eventName, accessMode, publicToken, sess
           </div>
         </CollapsibleSection>
 
+        <AdminPhotoUpload onUploaded={() => void refreshPhotos()} />
         <AdminTestUploadPanel slug={slug} />
 
         {/* 2. Fotos: pendientes, aprobadas y rechazadas */}
@@ -334,13 +336,14 @@ export function AdminModeration({ slug, eventName, accessMode, publicToken, sess
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p.thumbnail_url} alt="" className="aspect-4/3 w-full rounded-sm object-cover" />
-                  {p.nsfw_score !== null && p.nsfw_score !== undefined && (
-                    <div className="absolute left-2 top-2 rounded-sm bg-red-900/90 px-1.5 py-0.5 font-sans text-[10px] font-medium tracking-wide text-white">
-                      NSFW {Math.round(p.nsfw_score * 100)}%
-                    </div>
-                  )}
-                  <div className="flex gap-1 pt-1">
-                    <span className="flex-1" />
+                  <p className={`mt-1 break-words px-1 text-xs ${p.nsfw_score != null && p.nsfw_score >= 0.7 ? "font-medium text-red-900" : "text-ink/65"}`}>
+                    {p.nsfw_score == null ? "Sin análisis disponible" : `NSFW ${Math.round(p.nsfw_score * 100)}%${p.nsfw_score >= 0.7 ? " · Revisá el contenido sensible" : ""}`}
+                  </p>
+                  <div className="flex flex-wrap justify-end gap-1 pt-1">
+                    <button type="button" onClick={() => act(p.id, "reject")} disabled={busyPhoto !== null}
+                      className="px-2 py-1 text-sm text-ink/60 hover:text-ink disabled:opacity-60">
+                      {busyPhoto === `${p.id}:reject` ? "Rechazando…" : "Rechazar"}
+                    </button>
                     <button
                       type="button"
                       onClick={() => act(p.id, "delete")}

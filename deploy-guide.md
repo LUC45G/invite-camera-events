@@ -209,6 +209,12 @@ Cada finalización verifica en Cloudinary que exista el recurso esperado. El ser
 
 El modelo se carga una vez por proceso y la inferencia se procesa de una imagen por vez para limitar el consumo de CPU y memoria. No requiere configurar un servicio de clasificación pago. Medir tiempos y capacidad con el VPS real y comprobar los límites de la API de Cloudinary antes del evento.
 
+### Precarga administrativa
+
+En `/admin`, «Precargar fotos» acepta JPEG, PNG y WebP de hasta 10 MB y 40 megapíxeles. La carga administrativa está disponible fuera de la ventana de invitados, usa la misma carpeta `public` o `table`, no consume sus cupos y registra las fotos como aprobadas. NSFW se calcula en servidor, pero es informativo: puntajes altos o análisis no disponible no impiden su proyección. El administrador puede rechazarlas o eliminarlas después. La galería conserva su fecha de revelado.
+
+Este flujo envía cada archivo a `POST /api/admin/photos/upload` en el servidor de la app. Antes del deploy, comprobar el límite de cuerpo del proxy o del hosting: debe admitir 10 MB más el multipart. En Nginx, configurar `client_max_body_size 11m;` en el servidor virtual de esta instalación (o en una ubicación específica que conserve la misma configuración de proxy), validar con `nginx -t` y recargar según los permisos del titular. No cambiar los límites globales ni los servidores virtuales de otras apps. Sin este ajuste, el proxy puede responder 413 antes de que la app procese una foto válida.
+
 Las fotos de prueba no entran en la galería ni en el feed real. La limpieza conserva referencias si Cloudinary no confirma todos los borrados. El ZIP devuelve error si no pudo descargar alguna foto, para evitar entregar una copia incompleta como exitosa.
 
 ## Agregar otro evento

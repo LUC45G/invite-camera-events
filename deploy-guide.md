@@ -215,6 +215,8 @@ En `/admin`, «Precargar fotos» acepta JPEG, PNG y WebP de hasta 10 MB y 40 meg
 
 Este flujo envía cada archivo a `POST /api/admin/photos/upload` en el servidor de la app. Antes del deploy, comprobar el límite de cuerpo del proxy o del hosting: debe admitir 10 MB más el multipart. En Nginx, configurar `client_max_body_size 11m;` en el servidor virtual de esta instalación (o en una ubicación específica que conserve la misma configuración de proxy), validar con `nginx -t` y recargar según los permisos del titular. No cambiar los límites globales ni los servidores virtuales de otras apps. Sin este ajuste, el proxy puede responder 413 antes de que la app procese una foto válida.
 
+Si se compila en staging y después se mueve `.next` al directorio de producción, ejecutar antes del traslado `node scripts/prepare-build.mjs .next /srv/<proyecto>/node_modules` desde staging. Turbopack puede crear aliases de dependencias externas como `sharp` con enlaces relativos que se rompen al cambiar la profundidad del build. El script fija esos enlaces a las dependencias de esta instalación y rechaza destinos ajenos. Probar una copia física del build a la profundidad de producción y el endpoint de precarga, no solo el build dentro de staging. No compartir un build entre instalaciones ni sus directorios node_modules.
+
 Las fotos de prueba no entran en la galería ni en el feed real. La limpieza conserva referencias si Cloudinary no confirma todos los borrados. El ZIP devuelve error si no pudo descargar alguna foto, para evitar entregar una copia incompleta como exitosa.
 
 ## Agregar otro evento

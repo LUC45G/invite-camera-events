@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
+import { parseInstallationConfig } from "@/lib/installation-config";
 import "./globals.css";
 
 const serif = Cormorant_Garamond({
@@ -14,9 +15,24 @@ const sans = Jost({
   weight: ["300", "400", "500"],
 });
 
+const title = "Daniela & Miguel - ¡Nos casamos!";
+const description = "Confirmá tu asistencia";
+const image = { url: "/photos/link-preview.jpg", width: 1200, height: 630, alt: "Daniela y Miguel" };
+
 export const metadata: Metadata = {
-  title: "Nuestra boda",
-  description: "Invitación de boda",
+  metadataBase: new URL(`https://${parseInstallationConfig(process.env).EVENT_HOSTNAME}`),
+  title,
+  description,
+  openGraph: {
+    type: "website",
+    locale: "es_AR",
+    title,
+    description,
+    url: "/",
+    siteName: "Daniela & Miguel",
+    images: [image],
+  },
+  twitter: { card: "summary_large_image", title, description, images: [image] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

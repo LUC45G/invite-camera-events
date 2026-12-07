@@ -56,11 +56,16 @@ CLOUDINARY_API_SECRET=
 ADMIN_PASSWORD=
 WEDDING_CONTACT_NAME=
 WEDDING_CONTACT_PHONE=
+GIFT_ALIAS=
+GIFT_CVU=
+GIFT_HOLDER=
 ```
 
 Para configurar la base de datos, generar QRs y desplegar el evento, consultá [`RUNBOOK.md`](./RUNBOOK.md). Para desplegar varios clones aislados en un mismo VPS, consultá [`deploy-guide.md`](./deploy-guide.md).
 
 En producción, configurar las tres variables de identidad antes del build y del inicio; `EVENT_HOSTNAME` debe ser el dominio real. Cada clon requiere valores únicos y su propia contraseña de admin. La moderación automática se calcula en el servidor con NSFWJS; el score del navegador no autoriza fotos.
+
+Los datos de Regalos se configuran con `GIFT_ALIAS`, `GIFT_CVU` y `GIFT_HOLDER` en `.env.local`, sin prefijo `NEXT_PUBLIC_`. Son opcionales: los vacíos no muestran etiquetas en la respuesta. No guardar valores reales en Git ni en ejemplos o pruebas. Se mantienen fuera del repositorio, pero aparecen públicamente en la invitación cuando están configurados. Conservar el entorno de cada instalación al desplegar.
 
 ## Scripts
 

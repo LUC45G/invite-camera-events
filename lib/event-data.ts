@@ -96,11 +96,16 @@ export const weddingEvent: WeddingEvent = {
     { time: "04:00", title: "Medianoche", description: "El bajón salvador.", icon: "/icons/medianoche.webp" },
   ],
   get faq() {
+    const giftDetails = [
+      env.GIFT_ALIAS && `Alias: ${env.GIFT_ALIAS}`,
+      env.GIFT_CVU && `CVU: ${env.GIFT_CVU}`,
+      env.GIFT_HOLDER && `Nombre: ${env.GIFT_HOLDER}`,
+    ].filter(Boolean).join("\n");
     return [
       { question: "Código de vestimenta", answer: "Elegante casual. Sugerencia, evitar los siguientes colores:", bullets: ["Beige", "Rosa", "Blanco"] },
       { question: "Horario", answer: `La ceremonia empieza a las 19:00hs. La fiesta es hasta las 5:00hs` },
       { question: "Estacionamiento", answer: "El salón tiene estacionamiento propio en el campo ubicado en frente." },
-      { question: "Regalos", answer: "Queremos que compartas esta noche especial junto a nosotros. Si no sabes qué regalarnos, preferimos que sea plata.\n\nalias: mmiguee" }
+      { question: "Regalos", answer: "Queremos que compartas esta noche especial junto a nosotros. Si no sabes qué regalarnos, preferimos que sea plata." + (giftDetails ? `\n\n${giftDetails}` : "") }
     ];
   },
   decor: {

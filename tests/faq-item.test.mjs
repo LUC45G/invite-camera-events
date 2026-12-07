@@ -7,8 +7,8 @@ import "./helpers/setup-environment.mjs";
 const { FaqItem } = await import("../components/FaqItem.tsx");
 
 test("FAQ renders an optional semantic list without changing plain answers", () => {
-  const plain = renderToStaticMarkup(createElement(FaqItem, { question: "Regalos", answer: "Un regalo\n\nalias: mmiguee" }));
-  assert.ok(plain.includes("alias: mmiguee"));
+  const plain = renderToStaticMarkup(createElement(FaqItem, { question: "Regalos", answer: "Un regalo\n\nAlias: alias-de-prueba" }));
+  assert.ok(plain.includes("Alias: alias-de-prueba"));
   assert.ok(!plain.includes("<ul"));
   const list = renderToStaticMarkup(createElement(FaqItem, {
     question: "Vestimenta", answer: "Colores a evitar:", bullets: ["Beige", "Rosa", "Blanco"],

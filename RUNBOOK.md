@@ -93,8 +93,10 @@ admin se pueden pausar o reactivar familias; una vez iniciado el evento no se
 modifican sus nombres, cupos o QR.
 
 En modo `public_qr`, el QR unico abre directamente la carga. Cada navegador
-tiene una sesion y cupo independiente. La ruta principal del evento responde
-404; las rutas `/upload`, `/galeria` y `/live` siguen disponibles.
+tiene una sesion y cupo independiente. La ruta principal muestra una portada
+con el nombre y la foto del evento, acceso a cargar fotos durante la ventana
+habilitada y enlace a la galeria, que conserva su fecha de revelado.
+Las rutas `/upload`, `/galeria` y `/live` siguen disponibles.
 
 ## 5. Deploy y prueba previa
 

@@ -28,7 +28,11 @@ El archivo `.deploy/REVISION` registra la revisión instalada.
 
 Después de instalar, entrar a `/admin` y completar el setup con la fecha real,
 el contacto y el modo de acceso. Para mostrar la invitación en `/`, elegir
-**Invitaciones**. Sin evento, o en modo QR público, la portada responde 404.
+**Invitaciones**. En modo **QR público**, `/` muestra una portada breve con
+nombre, imagen y accesos a carga y galería; respeta la ventana de carga,
+las pausas y el revelado. Sin evento configurado o durante su eliminación,
+la portada responde 404. El enlace compartido incluye vista previa con
+foto de cumpleaños, título y descripción propios de esta rama.
 Los textos, horarios e imágenes son genéricos y deben revisarse antes de
 compartir invitaciones reales. Las fotos de stock están documentadas en
 [cumple-rodolfo-photos.md](cumple-rodolfo-photos.md).

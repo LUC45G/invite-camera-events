@@ -4,7 +4,17 @@ import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
+import { registerHooks } from "node:module";
 import { state, request } from "./helpers/setup-environment.mjs";
+
+registerHooks({ resolve(specifier, context, nextResolve) {
+  if (specifier === "next/image") return { url: 'data:text/javascript,export default function Image(){return null;}', shortCircuit: true };
+  if (specifier === "next/link") return { url: 'data:text/javascript,' + encodeURIComponent(`
+    import { createElement } from ${JSON.stringify(new URL('../node_modules/react/index.js', import.meta.url).href)};
+    export default function Link({children, prefetch, ...props}) { return createElement('a', props, children); }
+  `), shortCircuit: true };
+  return nextResolve(specifier, context);
+} });
 
 const setup = await import("../app/api/admin/setup/route.ts");
 const sessions = await import("../app/api/upload/session/route.ts");
@@ -136,14 +146,44 @@ test("pausa y setup pendiente bloquean nuevas sesiones públicas", async () => {
   assert.equal((await db.query("SELECT count(*)::int AS n FROM upload_sessions")).rows[0].n, 0);
 });
 
-test("ruta principal pública responde 404 y render de carga/admin omite invitaciones y familias", async () => {
-  await assert.rejects(invitationPage({params: Promise.resolve({slug: event.slug}), searchParams: Promise.resolve({})}), /TEST_NOT_FOUND/);
+test("portada pública muestra nombre y accesos, y carga/admin omiten invitaciones y familias", async () => {
+  const home = await invitationPage({params: Promise.resolve({slug: event.slug}), searchParams: Promise.resolve({})});
+  const markup = renderToStaticMarkup(home);
+  assert.match(markup, /Internal name/);
+  assert.ok(markup.includes(`href="/upload?qr=${event.public_qr_token}"`));
+  assert.ok(markup.includes('href="/galeria"'));
+  assert.doesNotMatch(markup, /Confirmar asistencia|Confirmá tu asistencia|¡A CELEBRAR!/);
   const entry = await uploadPage({params: Promise.resolve({slug: event.slug}), searchParams: Promise.resolve({qr: event.public_qr_token})});
   assert.equal(entry.props.accessMode, "public_qr");
   const camera = renderToStaticMarkup(createElement(CameraUploader, {slug: event.slug, qr: event.public_qr_token, accessMode: "public_qr"}));
   assert.doesNotMatch(camera, /Invitación|Vincularse|Familia/);
   const panel = renderToStaticMarkup(createElement(AdminModeration, {slug: event.slug, eventName: event.name, accessMode: "public_qr", publicToken: event.public_qr_token, sessionLimit: 24}));
   assert.match(panel, /QR único/); assert.doesNotMatch(panel, /QRs e invitaciones|Confirmaciones de asistencia/);
+});
+
+test("portada mantiene bloqueos de carga y la galería espera al revelado", async () => {
+  const cases = [
+    ["upload_starts_at = now() + interval '1 day', upload_ends_at = now() + interval '2 days'", 'La carga se habilita'],
+    ["upload_starts_at = now() - interval '1 minute', upload_ends_at = now() + interval '1 hour', upload_open = false", 'La carga está pausada'],
+    ["upload_starts_at = now() - interval '2 days', upload_ends_at = now() - interval '1 day', upload_open = true", 'La ventana de carga finalizó'],
+  ];
+  for (const [update, message] of cases) {
+    await db.exec('UPDATE events SET ' + update);
+    const home = renderToStaticMarkup(await invitationPage({params: Promise.resolve({slug: event.slug}), searchParams: Promise.resolve({})}));
+    assert.match(home, /<button[^>]*disabled/);
+    assert.ok(home.includes(message));
+    assert.ok(!home.includes('/upload?qr='));
+    assert.equal((await openSession()).status, 423);
+  }
+  const gallery = renderToStaticMarkup(await galleryPage({params: Promise.resolve({slug: event.slug})}));
+  assert.match(gallery, /Las fotos se revelan pronto/);
+});
+
+test("portada no publica eventos sin configurar, en eliminación o de otra instalación", async () => {
+  for (const update of ["setup_complete = false", "setup_complete = true, deletion_pending = true", "deletion_pending = false, hostname = 'other.example.com'"]) {
+    await db.exec('UPDATE events SET ' + update);
+    await assert.rejects(invitationPage({params: Promise.resolve({slug: event.slug}), searchParams: Promise.resolve({})}), /TEST_NOT_FOUND/);
+  }
 });
 
 test("una autorización previa puede finalizar después del cierre y la pausa", async () => {

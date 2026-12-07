@@ -13,6 +13,7 @@ import { FaqItem } from "@/components/FaqItem";
 import { Timeline } from "@/components/Timeline";
 import { SectionDecor } from "@/components/SectionDecor";
 import { getEventBySlug } from "@/lib/upload-db";
+import { PublicEventHome } from "@/components/PublicEventHome";
 
 type Props = PageProps<"/[slug]">;
 
@@ -21,7 +22,11 @@ export default async function Page({ params, searchParams }: Props) {
   const event = getEvent(slug);
   if (!event) return notFound();
   const configuredEvent = await getEventBySlug(slug);
-  if (!configuredEvent || configuredEvent.access_mode === "public_qr") return notFound();
+  if (!configuredEvent) return notFound();
+  if (configuredEvent.access_mode === "public_qr") {
+    if (!configuredEvent.setup_complete || configuredEvent.deletion_pending) return notFound();
+    return <PublicEventHome event={configuredEvent} image={event.heroImage} />;
+  }
   const startsAt = configuredEvent?.starts_at ?? event.weddingTimestamp;
 
   const query = await searchParams;

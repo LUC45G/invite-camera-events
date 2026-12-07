@@ -139,7 +139,7 @@ Esta ejecución manual sirve para comprobar el proceso. Detenerla con Ctrl+C ant
 Si se elige `public_qr` / single-event:
 
 - no se crea invitación;
-- la página principal responde 404;
+- la página principal muestra nombre, foto y accesos a carga y galería, sin invitación ni RSVP;
 - siguen disponibles carga, galería y `/live`;
 - el QR público se crea desde el admin.
 
@@ -233,7 +233,7 @@ Un reset, borrado o reinicio del primer clon no debe ejecutar comandos sobre el 
 ## Verificación del primer deploy real
 
 1. El subdominio nuevo abre `/admin` y muestra setup inicial.
-2. `public_qr` hace que `/` responda 404.
+2. En `public_qr`, `/` muestra la portada; cargar fotos respeta ventana/pausa y galería respeta revelado.
 3. `/upload`, `/live` y `/galeria` funcionan para ese slug.
 4. El QR de prueba permite subir y limpiar una foto.
 5. Un segundo clon no ve fotos, sesiones, RSVP, QR ni configuración del primero.
